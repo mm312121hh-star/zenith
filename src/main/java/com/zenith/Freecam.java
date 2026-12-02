@@ -38,7 +38,7 @@ public class Freecam extends Module {
     public void onTick() {
         if (camera == null || mc.player == null) return;
 
-        // Gerçek oyuncu olduğu yerde dursun
+        // Gercek oyuncu oldugu yerde dursun
         mc.player.setVelocity(0, 0, 0);
         mc.player.setPosition(anchor.x, anchor.y, anchor.z);
 
@@ -47,3 +47,20 @@ public class Freecam extends Module {
         int f = fwd(), s = side(), u = up();
 
         double sp = value * 0.8;
+        double dx = (-sin * f + cos * s) * sp;
+        double dz = (cos * f + sin * s) * sp;
+        double dy = u * sp;
+
+        camera.setPosition(camera.getX() + dx, camera.getY() + dy, camera.getZ() + dz);
+    }
+
+    /** Her karede cagrilir: bakis yonunu akici tutar. */
+    public static void updateLook() {
+        if (camera == null || mc.player == null) return;
+        float yaw = mc.player.getYaw();
+        float pitch = mc.player.getPitch();
+        camera.setYaw(yaw);
+        camera.setPitch(pitch);
+        camera.headYaw = yaw;
+    }
+}
