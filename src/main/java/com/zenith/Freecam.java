@@ -18,7 +18,7 @@ public class Freecam extends Module {
             enabled = false;
             return;
         }
-        anchor = mc.player.getPos();
+        anchor = new Vec3d(mc.player.getX(), mc.player.getY(), mc.player.getZ());
         camera = new OtherClientPlayerEntity(mc.world, mc.player.getGameProfile());
         camera.setPosition(anchor.x, anchor.y, anchor.z);
         camera.setYaw(mc.player.getYaw());
@@ -47,25 +47,3 @@ public class Freecam extends Module {
         int f = fwd(), s = side(), u = up();
 
         double sp = value * 0.8;
-        double dx = (-sin * f + cos * s) * sp;
-        double dz = (cos * f + sin * s) * sp;
-        double dy = u * sp;
-
-        camera.prevX = camera.getX();
-        camera.prevY = camera.getY();
-        camera.prevZ = camera.getZ();
-        camera.setPosition(camera.getX() + dx, camera.getY() + dy, camera.getZ() + dz);
-    }
-
-    /** Her karede çağrılır: bakış yönünü akıcı tutar. */
-    public static void updateLook() {
-        if (camera == null || mc.player == null) return;
-        float yaw = mc.player.getYaw();
-        float pitch = mc.player.getPitch();
-        camera.prevYaw = yaw;
-        camera.prevPitch = pitch;
-        camera.setYaw(yaw);
-        camera.setPitch(pitch);
-        camera.headYaw = yaw;
-    }
-}
